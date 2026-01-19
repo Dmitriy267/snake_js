@@ -4,7 +4,7 @@ const boardWidth = 700;
 const boardHeight = 500;
 
 const squareSize = 20;
-const scoreSize = 0;
+let scoreSize = 0;
 let snake = [
     { x: 2, y: 0 },
     { x: 1, y: 0 },
@@ -28,22 +28,92 @@ function drawApple() {
     board.appendChild(appleEl);
 }
 function gameLoop() {
-    drawApple();
+    clearElements();
+    moveSnake();
     drawSnake();
+    drawApple();
+    updateScore();
 }
 let direction = 'right';
 document.addEventListener('keydown', function (e) {
     changeDirect(e.key);
 });
 function changeDirect(keyCodeArrow) {
-    if (keyCodeArrow == 'ArrowLeft' && direction !== 'right') {
+    if (keyCodeArrow === 'ArrowLeft' && direction !== 'right') {
         direction = 'left';
-    } else if (keyCodeArrow == 'ArrowUp' && direction !== 'down') {
+    } else if (keyCodeArrow === 'ArrowUp' && direction !== 'down') {
         direction = 'up';
-    } else if (keyCodeArrow == 'ArrowRight' && direction !== 'left') {
+    } else if (keyCodeArrow === 'ArrowRight' && direction !== 'left') {
         direction = 'right';
-    } else if (keyCodeArrow == 'ArrowDown' && direction !== 'up') {
+    } else if (keyCodeArrow === 'ArrowDown' && direction !== 'up') {
         direction = 'down';
     }
 }
-setTimeout(gameLoop, snakeSpeed);
+function clearElements() {
+    while (board.firstChild) {
+        board.removeChild(board.firstChild);
+    }
+}
+function moveSnake() {
+    let head = { x: snake[0].x, y: snake[0].y };
+
+    if (direction === 'right') {
+        head.x++;
+    } else if (direction === 'left') {
+        head.x--;
+    } else if (direction === 'up') {
+        head.y--;
+    } else if (direction === 'down') {
+        head.y++;
+    }
+
+    snake.unshift(head);
+    if (head.x === apple.x && head.y === apple.y) {
+        generateApple();
+        scoreSize = scoreSize + 1;
+    } else {
+        snake.pop();
+    }
+    if (checkCollizion()) {
+        alert(`Ваш счет: ${scoreSize}`);
+        resetGame();
+    }
+}
+
+function generateApple() {
+    apple.x = Math.floor((Math.random() * boardWidth) / squareSize);
+    apple.y = Math.floor((Math.random() * boardHeight) / squareSize);
+}
+function checkCollizion() {
+    let head = snake[0];
+
+    if (
+        head.x < 0 ||
+        head.x >= boardWidth / squareSize ||
+        head.y < 0 ||
+        head.y >= boardHeight / squareSize
+    ) {
+        return true;
+    }
+    for (let i = 1; i < snake.length; i++) {
+        if (head.x === snake[i].x && head.y === snake[i].y) {
+            return true;
+        }
+    }
+    return false;
+}
+function resetGame() {
+    snake = [
+        { x: 2, y: 0 },
+        { x: 1, y: 0 },
+        { x: 0, y: 0 },
+    ];
+    direction = 'right';
+    scoreSize = 0;
+}
+function updateScore() {
+    const scoreElements = document.getElementById('score');
+
+    return (scoreElements.textContent = `Очки: ${scoreSize}`);
+}
+setInterval(gameLoop, snakeSpeed);
