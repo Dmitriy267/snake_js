@@ -11,6 +11,10 @@ let snake = [
     { x: 0, y: 0 },
 ];
 let apple = { x: 10, y: 10 };
+const appleYum = document.getElementById('audio');
+appleYum.style.visibility = 'hidden';
+const audioHit = document.getElementById('audio-hit');
+audioHit.style.visibility = 'hidden';
 function drawSnake() {
     for (let i = 0; i < snake.length; i++) {
         const snakePart = document.createElement('div');
@@ -69,6 +73,7 @@ function moveSnake() {
 
     snake.unshift(head);
     if (head.x === apple.x && head.y === apple.y) {
+        musicAppleYum();
         generateApple();
         scoreSize = scoreSize + 1;
     } else {
@@ -80,6 +85,12 @@ function moveSnake() {
     }
 }
 
+function musicAppleYum() {
+    const appleYum = document.getElementById('audio');
+    appleYum.currentTime = 0.5;
+    appleYum.volum = 0.5;
+    appleYum.play();
+}
 function generateApple() {
     apple.x = Math.floor((Math.random() * boardWidth) / squareSize);
     apple.y = Math.floor((Math.random() * boardHeight) / squareSize);
@@ -93,6 +104,7 @@ function checkCollizion() {
         head.y < 0 ||
         head.y >= boardHeight / squareSize
     ) {
+        musicHit();
         return true;
     }
     for (let i = 1; i < snake.length; i++) {
@@ -101,6 +113,11 @@ function checkCollizion() {
         }
     }
     return false;
+}
+function musicHit() {
+    const hit = document.getElementById('audio-hit');
+    hit.currentTime = 0.2;
+    hit.play();
 }
 function resetGame() {
     snake = [
@@ -116,4 +133,5 @@ function updateScore() {
 
     return (scoreElements.textContent = `Очки: ${scoreSize}`);
 }
+
 setInterval(gameLoop, snakeSpeed);
