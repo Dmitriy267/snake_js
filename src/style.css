@@ -20,6 +20,7 @@ body {
     margin-right: auto;
     box-shadow: 0 0 100px 1px #0099fd;
 }
+
 .snake,
 .apple {
     position: absolute;

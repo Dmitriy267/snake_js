@@ -1,16 +1,19 @@
-const snakeSpeed = 125;
+let snakeSpeed = 125;
+
 const board = document.getElementById('game');
 const boardWidth = 700;
 const boardHeight = 500;
 
 const squareSize = 20;
 let scoreSize = 0;
+
 let snake = [
     { x: 2, y: 0 },
     { x: 1, y: 0 },
     { x: 0, y: 0 },
 ];
 let apple = { x: 10, y: 10 };
+
 const appleYum = document.getElementById('audio');
 appleYum.style.visibility = 'hidden';
 const audioHit = document.getElementById('audio-hit');
@@ -31,6 +34,7 @@ function drawApple() {
     appleEl.style.top = apple.y * squareSize + 'px';
     board.appendChild(appleEl);
 }
+
 function gameLoop() {
     clearElements();
     moveSnake();
@@ -72,6 +76,7 @@ function moveSnake() {
     }
 
     snake.unshift(head);
+
     if (head.x === apple.x && head.y === apple.y) {
         musicAppleYum();
         generateApple();
